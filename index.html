@@ -5,11 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082d20">
   <meta name="description" content="Complexe Scolaire Le Palmier Beni : enseignement de la maternelle au secondaire dans un cadre discipliné, exigeant et bienveillant.">
+  <link rel="canonical" href="https://lpalmier.com/">
+  <link rel="icon" type="image/png" href="images/logo-palmier-officiel.png">
   <meta property="og:title" content="Complexe Scolaire Le Palmier Beni">
   <meta property="og:description" content="Discipline, connaissance, avenir. Découvrez les niveaux d’enseignement et la vie scolaire au Complexe Scolaire Le Palmier Beni.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="media/cloture-02.jpg">
+  <meta property="og:image" content="https://lpalmier.com/images/logo-palmier-officiel.png">
   <title>CS Le Palmier Beni | Établissement scolaire</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "School",
+    "name": "CS Le Palmier Beni",
+    "alternateName": "Complexe Scolaire Le Palmier Beni",
+    "description": "Établissement scolaire accueillant les élèves de la maternelle au secondaire.",
+    "email": "palmier.ecole@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Avenue Sous le palmier",
+      "addressLocality": "Beni",
+      "addressCountry": "CD"
+    },
+    "logo": "https://lpalmier.com/images/logo-palmier-officiel.png",
+    "url": "https://lpalmier.com/"
+  }
+  </script>
   <style>
     :root {
       --green-950:#071f16;
@@ -65,7 +85,7 @@
     .button-outline:hover { background:rgba(255,255,255,.1) }
     .hero-location { display:flex; align-items:center; gap:8px; margin-top:24px; color:rgba(255,255,255,.66); font-size:12px }
     .hero-media { position:relative }
-    .hero-video { width:100%; aspect-ratio:16/10; object-fit:cover; border:1px solid rgba(255,255,255,.16); border-radius:30px; background:#06130e; box-shadow:0 32px 80px rgba(0,0,0,.38) }
+    .hero-image { width:100%; aspect-ratio:16/10; object-fit:cover; border:1px solid rgba(255,255,255,.16); border-radius:30px; background:#06130e; box-shadow:0 32px 80px rgba(0,0,0,.38) }
     .video-label { position:absolute; left:-20px; bottom:28px; max-width:270px; padding:14px 16px; border:1px solid rgba(255,255,255,.16); border-radius:16px; background:rgba(7,31,22,.92); backdrop-filter:blur(12px); box-shadow:0 14px 34px rgba(0,0,0,.22) }
     .video-label small { display:block; color:var(--gold-light); font-size:9px; font-weight:900; letter-spacing:.13em; text-transform:uppercase }
     .video-label strong { display:block; margin-top:4px; font-size:13px }
@@ -156,7 +176,7 @@
       .hero-copy { font-size:14px }
       .hero-actions .button { width:100% }
       .hero-media { order:-1 }
-      .hero-video { border-radius:18px }
+      .hero-image { border-radius:18px }
       .video-label { left:10px; bottom:10px; max-width:220px }
       .section,.closure,.contact { padding:64px 0 }
       .heading { margin-bottom:28px; text-align:left }
@@ -185,7 +205,7 @@
   <header class="header">
     <div class="container nav">
       <a class="brand" href="#accueil" aria-label="Complexe Scolaire Le Palmier Beni">
-        <img src="images/palmier-01.png" alt="Logo Le Palmier Beni">
+        <img src="images/logo-palmier-officiel.png" alt="Logo Le Palmier Beni">
         <span class="brand-copy"><strong>Le Palmier Beni</strong><span>Discipline · Connaissance · Avenir</span></span>
       </a>
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">☰</button>
@@ -216,10 +236,7 @@
           </div>
         </div>
         <div class="hero-media">
-          <video class="hero-video" controls poster="media/cloture-02.jpg" preload="metadata">
-            <source src="media/cloture-2025-2026.mp4" type="video/mp4">
-            Votre navigateur ne prend pas en charge la lecture de cette vidéo.
-          </video>
+          <img class="hero-image" src="media/cloture-02.jpg" alt="Élèves du CS Le Palmier Beni lors de la clôture scolaire">
           <div class="video-label">
             <small>Clôture 2025–2026</small>
             <strong>Une année scolaire célébrée ensemble</strong>
