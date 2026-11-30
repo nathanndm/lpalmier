@@ -53,6 +53,38 @@
     "url": "https://lpalmier.com/"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Où se trouve le Complexe Scolaire Le Palmier Beni ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le Complexe Scolaire Le Palmier Beni se trouve Avenue Sous le palmier, à Beni, dans la province du Nord-Kivu, République démocratique du Congo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quels niveaux scolaires sont proposés au Le Palmier Beni ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L’établissement propose la maternelle, le primaire et le secondaire, ainsi que les programmes techniques et professionnels mentionnés sur son site."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment demander une préinscription au Complexe Scolaire Le Palmier ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Les familles peuvent utiliser le formulaire de préinscription 2026–2027 disponible sur le site ou écrire à contact@lpalmier.com."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --green-950:#071f16;
@@ -174,6 +206,14 @@
     .contact-row small { display:block; color:rgba(255,255,255,.52); font-size:9px; font-weight:900; letter-spacing:.13em; text-transform:uppercase }
     .contact-row address,.contact-row a { color:#fff; font-size:13px; font-style:normal; text-decoration:none }
     .map-link { width:100%; margin-top:16px }
+    .faq { padding:86px 0; background:#f7f5ee }
+    .faq-grid { max-width:820px; margin:0 auto }
+    .faq details { margin-top:12px; border:1px solid var(--line); border-radius:16px; background:#fff }
+    .faq summary { cursor:pointer; padding:18px 20px; color:var(--green-900); font-weight:800 }
+    .faq details p { margin:0; padding:0 20px 18px; color:var(--muted); font-size:14px }
+    .share-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px }
+    .share-button { min-height:44px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:rgba(255,255,255,.08); color:#fff; padding:0 15px; cursor:pointer; font:inherit; font-size:12px; font-weight:800 }
+    .share-button:hover { background:rgba(255,255,255,.14) }
     .footer { padding:24px 0; background:#06170f; color:rgba(255,255,255,.62); font-size:11px }
     .footer-inner { display:flex; justify-content:space-between; gap:20px }
     .footer strong { color:#fff }
@@ -351,6 +391,27 @@
       </div>
     </section>
 
+    <section class="faq" id="faq">
+      <div class="container faq-grid">
+        <div class="heading">
+          <span class="eyebrow">Questions fréquentes</span>
+          <h2>Tout savoir avant l’inscription.</h2>
+        </div>
+        <details>
+          <summary>Où se trouve le Complexe Scolaire Le Palmier Beni ?</summary>
+          <p>L’établissement se trouve Avenue Sous le palmier, à Beni, dans la province du Nord-Kivu, République démocratique du Congo.</p>
+        </details>
+        <details>
+          <summary>Quels niveaux scolaires sont proposés ?</summary>
+          <p>Le Complexe Scolaire Le Palmier accueille la maternelle, le primaire et le secondaire, avec plusieurs options techniques et professionnelles.</p>
+        </details>
+        <details>
+          <summary>Comment demander une préinscription ?</summary>
+          <p>Utilisez le formulaire de préinscription 2026–2027 sur cette page ou écrivez à <a href="mailto:contact@lpalmier.com">contact@lpalmier.com</a>.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="container contact-grid">
         <div>
@@ -361,7 +422,12 @@
         <div class="contact-card">
           <div class="contact-row"><div><small>Adresse</small><address>Avenue Sous le palmier<br>Beni, République démocratique du Congo</address></div></div>
           <div class="contact-row"><div><small>Courriel</small><a href="mailto:contact@lpalmier.com">contact@lpalmier.com</a></div></div>
-          <a class="button button-outline map-link" href="https://maps.apple/p/Dfe808YRsG8r2F" target="_blank" rel="noopener">Ouvrir dans Apple Maps</a>
+          <a class="button button-outline map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Avenue+Sous+le+palmier+Beni+RDC" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          <div class="share-actions" aria-label="Partager le site">
+            <button class="share-button" id="shareWhatsApp" type="button">Partager sur WhatsApp</button>
+            <button class="share-button" id="shareFacebook" type="button">Partager sur Facebook</button>
+            <button class="share-button" id="shareNative" type="button">Partager le lien</button>
+          </div>
         </div>
       </div>
     </section>
@@ -391,6 +457,24 @@
         menuButton.setAttribute('aria-expanded','false');
         menuButton.setAttribute('aria-label','Ouvrir le menu');
         menuButton.textContent='☰';
+      }
+    });
+    const shareUrl=location.href;
+    const shareText='Découvrez le Complexe Scolaire Le Palmier Beni :';
+    document.getElementById('shareWhatsApp').addEventListener('click',()=>{
+      window.open('https://wa.me/?text='+encodeURIComponent(shareText+' '+shareUrl),'_blank','noopener');
+    });
+    document.getElementById('shareFacebook').addEventListener('click',()=>{
+      window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareUrl),'_blank','noopener');
+    });
+    document.getElementById('shareNative').addEventListener('click',async()=>{
+      if(navigator.share){
+        try{ await navigator.share({title:document.title,text:shareText,url:shareUrl}); }catch(error){}
+      }else{
+        try{
+          await navigator.clipboard.writeText(shareUrl);
+          document.getElementById('shareNative').textContent='Lien copié';
+        }catch(error){}
       }
     });
     document.getElementById('year').textContent=String(new Date().getFullYear());
