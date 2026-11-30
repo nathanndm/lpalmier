@@ -426,6 +426,7 @@
           <div class="share-actions" aria-label="Partager le site">
             <button class="share-button" id="shareWhatsApp" type="button">Partager sur WhatsApp</button>
             <button class="share-button" id="shareFacebook" type="button">Partager sur Facebook</button>
+            <button class="share-button" id="shareLinkedIn" type="button">Partager sur LinkedIn</button>
             <button class="share-button" id="shareNative" type="button">Partager le lien</button>
           </div>
         </div>
@@ -466,6 +467,9 @@
     });
     document.getElementById('shareFacebook').addEventListener('click',()=>{
       window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareUrl),'_blank','noopener');
+    });
+    document.getElementById('shareLinkedIn').addEventListener('click',()=>{
+      window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(shareUrl),'_blank','noopener');
     });
     document.getElementById('shareNative').addEventListener('click',async()=>{
       if(navigator.share){
