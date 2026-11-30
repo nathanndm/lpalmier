@@ -116,9 +116,11 @@
     .program:nth-child(3) .program-mark { background:#e7eff5; color:#4b6b80 }
     .program h3 { margin:0 0 10px; color:var(--green-900); font-family:Georgia,"Times New Roman",serif; font-size:24px }
     .program p { color:var(--muted); font-size:13px }
-    .gallery-grid { display:grid; grid-template-columns:1.3fr .7fr; grid-template-rows:260px 260px; gap:16px }
+    .gallery-grid { display:grid; grid-template-columns:1.25fr .75fr 1fr; grid-template-rows:260px 260px; gap:16px }
     .gallery-item { position:relative; overflow:hidden; border-radius:22px; background:#dfe7e1 }
     .gallery-item:first-child { grid-row:1/3 }
+    .gallery-item:nth-child(4) { grid-column:2/3 }
+    .gallery-item:nth-child(5) { grid-column:3/4 }
     .gallery-item img { width:100%; height:100%; object-fit:cover; transition:.5s ease }
     .gallery-item:hover img { transform:scale(1.025) }
     .gallery-caption { position:absolute; left:14px; bottom:14px; max-width:calc(100% - 28px); padding:9px 12px; border-radius:999px; background:rgba(7,31,22,.88); color:#fff; font-size:11px; backdrop-filter:blur(8px) }
@@ -158,7 +160,9 @@
       .hero { min-height:auto }
       .hero-media { max-width:720px }
       .about,.values,.closure-grid,.contact-grid { grid-template-columns:1fr; gap:36px }
-      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:300px 220px }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:300px 220px 220px }
+      .gallery-item:nth-child(4),
+      .gallery-item:nth-child(5) { grid-column:auto }
     }
     @media(max-width:680px) {
       html { scroll-padding-top:68px }
@@ -189,7 +193,7 @@
       .program { min-height:0; padding:22px }
       .program-mark { margin-bottom:18px }
       .gallery-grid { grid-template-columns:1fr; grid-template-rows:auto }
-      .gallery-item,.gallery-item:first-child { height:auto; min-height:220px; grid-row:auto }
+      .gallery-item,.gallery-item:first-child,.gallery-item:nth-child(4),.gallery-item:nth-child(5) { height:auto; min-height:220px; grid-row:auto; grid-column:auto }
       .gallery-item img { height:220px }
       .closure-video { border-radius:18px }
       .footer-inner { flex-direction:column }
@@ -236,7 +240,7 @@
           </div>
         </div>
         <div class="hero-media">
-          <img class="hero-image" src="media/cloture-02.jpg" alt="Élèves du CS Le Palmier Beni lors de la clôture scolaire">
+          <img class="hero-image" src="media/campus-05.jpg" alt="Élèves du Complexe Scolaire Le Palmier Beni devant l’établissement">
           <div class="video-label">
             <small>Clôture 2025–2026</small>
             <strong>Une année scolaire célébrée ensemble</strong>
@@ -282,12 +286,14 @@
         <div class="heading">
           <span class="eyebrow">Vie scolaire</span>
           <h2>Une communauté qui avance ensemble.</h2>
-          <p>Découvrez les moments forts de la clôture de l’année scolaire 2025–2026 au CS Le Palmier Beni.</p>
+          <p>Découvrez les moments de vie scolaire, les activités des élèves et l’environnement du Complexe Scolaire Le Palmier Beni.</p>
         </div>
         <div class="gallery-grid">
-          <figure class="gallery-item"><img src="media/cloture-02.jpg" alt="Élèves lors de la clôture scolaire"><figcaption class="gallery-caption">Célébration des élèves</figcaption></figure>
-          <figure class="gallery-item"><img src="media/cloture-03.jpg" alt="Discours lors de la cérémonie"><figcaption class="gallery-caption">Discours de clôture</figcaption></figure>
-          <figure class="gallery-item"><img src="media/cloture-01.jpg" alt="Moment institutionnel de la cérémonie"><figcaption class="gallery-caption">Clôture 2025–2026</figcaption></figure>
+          <figure class="gallery-item"><img src="media/campus-05.jpg" alt="Façade et cour du Complexe Scolaire Le Palmier Beni"><figcaption class="gallery-caption">Notre établissement</figcaption></figure>
+          <figure class="gallery-item"><img src="media/campus-01.jpg" alt="Élèves dans la cour du complexe scolaire"><figcaption class="gallery-caption">Vie scolaire</figcaption></figure>
+          <figure class="gallery-item"><img src="media/campus-02.jpg" alt="Activités des élèves dans la cour"><figcaption class="gallery-caption">Élèves en activité</figcaption></figure>
+          <figure class="gallery-item"><img src="media/campus-03.jpg" alt="Bâtiments et aire de jeux du Le Palmier"><figcaption class="gallery-caption">Cadre scolaire</figcaption></figure>
+          <figure class="gallery-item"><img src="media/campus-04.jpg" alt="Façade principale du Complexe Scolaire Le Palmier"><figcaption class="gallery-caption">Complexe Le Palmier Beni</figcaption></figure>
         </div>
       </div>
     </section>
