@@ -87,11 +87,15 @@
     .view form { max-width:520px }
     .is-logged .card { background:transparent; box-shadow:none; padding:0; max-width:none; margin:0 }
     @media (max-width:860px) {
-      .dash { grid-template-columns:1fr; gap:16px }
-      .side { position:static; padding:14px; gap:12px }
-      .nav { grid-template-columns:repeat(3,1fr); gap:4px }
-      .nav-item { justify-content:center; text-align:center; padding:10px 6px; font-size:13px; flex-direction:column; gap:2px }
-      .content { padding:20px }
+      .dash { grid-template-columns:150px 1fr; gap:12px }
+      .side { position:sticky; top:84px; padding:12px 10px; gap:12px; align-content:start }
+      .me { flex-direction:column; text-align:center; gap:6px }
+      .me #who-email { display:none }
+      .nav { grid-template-columns:1fr; gap:4px }
+      .nav-item { justify-content:flex-start; text-align:left; padding:9px 10px; font-size:13px; flex-direction:row; gap:6px }
+      .nav-item em { font-size:11px }
+      .btn-ghost { padding:8px 10px; font-size:13px }
+      .content { padding:16px 14px; min-width:0 }
     }
     .footer { background:var(--green-950); color:rgba(255,255,255,.7); text-align:center; font-size:14px; padding:24px 20px }
     @media (max-width:860px) {
