@@ -273,7 +273,13 @@
         details.textContent = item.classe + ' · ' + item.date + ' · ' + item.status;
         const ref = document.createElement('small');
         ref.textContent = 'Référence : ' + item.reference;
-        li.append(name, details, ref);
+        li.append(name, details);
+        if (item.comment) {
+          const note = document.createElement('small');
+          note.textContent = 'Commentaire de l’administration : ' + item.comment;
+          li.appendChild(note);
+        }
+        li.appendChild(ref);
         list.appendChild(li);
       });
     }
