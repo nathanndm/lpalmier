@@ -86,16 +86,14 @@
     .btn-small { width:auto; margin:0; padding:10px 18px; font-size:14px; display:inline-block }
     .view form { max-width:520px }
     .is-logged .card { background:transparent; box-shadow:none; padding:0; max-width:none; margin:0 }
+    .menu-toggle { display:none }
     @media (max-width:860px) {
-      .dash { grid-template-columns:150px 1fr; gap:12px }
-      .side { position:sticky; top:84px; padding:12px 10px; gap:12px; align-content:start }
-      .me { flex-direction:column; text-align:center; gap:6px }
-      .me #who-email { display:none }
-      .nav { grid-template-columns:1fr; gap:4px }
-      .nav-item { justify-content:flex-start; text-align:left; padding:9px 10px; font-size:13px; flex-direction:row; gap:6px }
-      .nav-item em { font-size:11px }
-      .btn-ghost { padding:8px 10px; font-size:13px }
-      .content { padding:16px 14px; min-width:0 }
+      .dash { grid-template-columns:1fr; gap:12px }
+      .side { display:none; position:static; padding:14px; gap:12px }
+      .side.open { display:grid }
+      .menu-toggle { display:flex; align-items:center; gap:10px; width:100%; border:1px solid var(--line); background:#fff; border-radius:14px; padding:12px 16px; font:700 15px Inter,sans-serif; color:var(--green-900); cursor:pointer }
+      .menu-toggle span { font-size:20px; line-height:1 }
+      .content { padding:20px; min-width:0 }
     }
     .footer { background:var(--green-950); color:rgba(255,255,255,.7); text-align:center; font-size:14px; padding:24px 20px }
     @media (max-width:860px) {
@@ -160,7 +158,8 @@
       </div>
 
       <div id="enroll" class="hidden dash">
-        <aside class="side">
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="side-menu"><span aria-hidden="true">☰</span> Menu</button>
+        <aside class="side" id="side-menu">
           <div class="me">
             <div class="avatar" id="side-avatar"></div>
             <div><strong id="who"></strong><span id="who-email"></span></div>
@@ -440,7 +439,15 @@
       });
     });
 
-    document.querySelectorAll('.nav-item').forEach((item) => item.addEventListener('click', () => showView(item.dataset.view)));
+    document.querySelectorAll('.nav-item').forEach((item) => item.addEventListener('click', () => {
+      showView(item.dataset.view);
+      setMenu(false);
+    }));
+    function setMenu(open) {
+      $('side-menu').classList.toggle('open', open);
+      $('menu-toggle').setAttribute('aria-expanded', String(open));
+    }
+    $('menu-toggle').addEventListener('click', () => setMenu(!$('side-menu').classList.contains('open')));
 
     async function loadEnrollments() {
       const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
