@@ -86,13 +86,18 @@
     .btn-small { width:auto; margin:0; padding:10px 18px; font-size:14px; display:inline-block }
     .view form { max-width:520px }
     .is-logged .card { background:transparent; box-shadow:none; padding:0; max-width:none; margin:0 }
-    .menu-toggle { display:none }
+    .topbar, .scrim { display:none }
+    .topbar strong { font-size:17px; color:var(--green-950) }
+    .icon-btn { width:42px; height:42px; flex:0 0 42px; border:1px solid var(--line); background:#fff; border-radius:12px; font-size:20px; line-height:1; color:var(--green-900); cursor:pointer; display:grid; place-items:center }
     @media (max-width:860px) {
       .dash { grid-template-columns:1fr; gap:12px }
-      .side { display:none; position:static; padding:14px; gap:12px }
-      .side.open { display:grid }
-      .menu-toggle { display:flex; align-items:center; gap:10px; width:100%; border:1px solid var(--line); background:#fff; border-radius:14px; padding:12px 16px; font:700 15px Inter,sans-serif; color:var(--green-900); cursor:pointer }
-      .menu-toggle span { font-size:20px; line-height:1 }
+      .topbar { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 12px }
+      .topbar strong { flex:1 }
+      .topbar .avatar { width:36px; height:36px; flex-basis:36px; font-size:14px }
+      .side { position:fixed; top:0; bottom:0; left:0; width:290px; max-width:86vw; z-index:60; border-radius:0 20px 20px 0; transform:translateX(-102%); transition:transform .25s ease; overflow:auto; box-shadow:0 0 40px rgba(0,0,0,.2); padding:20px; align-content:start }
+      .side.open { transform:none }
+      .scrim { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:50; opacity:0; pointer-events:none; transition:opacity .25s ease }
+      .scrim.open { display:block; opacity:1; pointer-events:auto }
       .content { padding:20px; min-width:0 }
     }
     .footer { background:var(--green-950); color:rgba(255,255,255,.7); text-align:center; font-size:14px; padding:24px 20px }
@@ -158,7 +163,12 @@
       </div>
 
       <div id="enroll" class="hidden dash">
-        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="side-menu"><span aria-hidden="true">☰</span> Menu</button>
+        <div class="topbar">
+          <button class="icon-btn" type="button" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="side-menu">☰</button>
+          <strong id="view-title">Mes inscriptions</strong>
+          <div class="avatar" id="top-avatar"></div>
+        </div>
+        <div class="scrim" id="scrim"></div>
         <aside class="side" id="side-menu">
           <div class="me">
             <div class="avatar" id="side-avatar"></div>
@@ -329,6 +339,7 @@
       if (current) {
         $('who').textContent = current.parentName;
         renderAvatar($('side-avatar'), current.parentName, current.avatar);
+        renderAvatar($('top-avatar'), current.parentName, current.avatar);
         showView('mine');
         loadProfile();
         loadEnrollments();
@@ -341,6 +352,7 @@
       document.querySelectorAll('.nav-item').forEach((item) => {
         item.setAttribute('aria-selected', String(item.dataset.view === name));
       });
+      $('view-title').textContent = { mine: 'Mes inscriptions', new: 'Nouvelle inscription', account: 'Mon compte' }[name];
       message('msg-enroll', '');
     }
 
@@ -376,6 +388,7 @@
       $('account-email').value = profile.email;
       $('form-profile').elements.parentName.value = profile.parentName;
       renderAvatar($('side-avatar'), profile.parentName, profile.avatar);
+      renderAvatar($('top-avatar'), profile.parentName, profile.avatar);
       renderAvatar($('account-avatar'), profile.parentName, profile.avatar);
     }
 
@@ -445,9 +458,12 @@
     }));
     function setMenu(open) {
       $('side-menu').classList.toggle('open', open);
+      $('scrim').classList.toggle('open', open);
       $('menu-toggle').setAttribute('aria-expanded', String(open));
     }
     $('menu-toggle').addEventListener('click', () => setMenu(!$('side-menu').classList.contains('open')));
+    $('scrim').addEventListener('click', () => setMenu(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
     async function loadEnrollments() {
       const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
