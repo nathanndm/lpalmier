@@ -54,6 +54,10 @@
     .hidden { display:none !important }
     .row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; font-size:14px; color:var(--muted) }
     .honeypot { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden }
+    .enroll-list { list-style:none; margin:0 0 28px; padding:0; display:grid; gap:10px }
+    .enroll-list li { display:grid; gap:4px; padding:14px 16px; border:1px solid #e5e7eb; border-radius:12px; font-size:14px }
+    .enroll-list span { color:var(--muted) }
+    .enroll-list small { color:var(--muted) }
     .footer { background:var(--green-950); color:rgba(255,255,255,.7); text-align:center; font-size:14px; padding:24px 20px }
     @media (max-width:860px) {
       .hero { padding:48px 20px 96px }
@@ -119,6 +123,11 @@
       <div id="enroll" class="hidden">
         <div class="row"><span id="who"></span><button class="btn btn-ghost" id="logout" type="button" style="width:auto;padding:8px 14px;font-size:14px">Déconnexion</button></div>
         <div id="msg-enroll" class="msg" role="alert"></div>
+        <section id="mine" class="hidden">
+          <h2>Mes inscriptions</h2>
+          <p id="mine-empty" class="hint hidden">Aucune inscription pour le moment.</p>
+          <ul id="mine-list" class="enroll-list"></ul>
+        </section>
         <div id="done" class="hidden">
           <h2>Inscription reçue</h2>
           <p class="hint" id="ref"></p>
@@ -195,7 +204,38 @@
         $('who').textContent = 'Connecté : ' + session.parentName;
         show('done', false);
         show('form-enroll', true);
+        loadEnrollments();
       }
+    }
+
+    async function loadEnrollments() {
+      const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+      if (!session) return;
+      try {
+        const data = await call({ action: 'list', token: session.token });
+        if (!data.ok) return message('msg-enroll', data.error, 'error');
+        renderEnrollments(data.enrollments);
+      } catch (err) {
+        message('msg-enroll', 'Impossible de charger vos inscriptions.', 'error');
+      }
+    }
+
+    function renderEnrollments(enrollments) {
+      const list = $('mine-list');
+      list.textContent = '';
+      show('mine', true);
+      show('mine-empty', enrollments.length === 0);
+      enrollments.forEach((item) => {
+        const li = document.createElement('li');
+        const name = document.createElement('strong');
+        name.textContent = item.studentName;
+        const details = document.createElement('span');
+        details.textContent = item.classe + ' · ' + item.date + ' · ' + item.status;
+        const ref = document.createElement('small');
+        ref.textContent = 'Référence : ' + item.reference;
+        li.append(name, details, ref);
+        list.appendChild(li);
+      });
     }
 
     function selectTab(name) {
@@ -247,6 +287,7 @@
         show('form-enroll', false);
         show('done', true);
         form.reset();
+        loadEnrollments();
       });
     });
 
