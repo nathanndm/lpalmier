@@ -43,6 +43,17 @@
         body.textContent = post.body;
         copy.append(body);
       }
+      if (post.type === 'article' && /^[a-zA-Z0-9_-]+$/.test(post.attachmentId || '') &&
+          (!post.attachmentResourceKey || /^[a-zA-Z0-9_-]+$/.test(post.attachmentResourceKey))) {
+        const documentLink = document.createElement('a');
+        documentLink.className = 'news-document';
+        documentLink.href = 'https://drive.google.com/file/d/' + encodeURIComponent(post.attachmentId) + '/view' +
+          (post.attachmentResourceKey ? '?resourcekey=' + encodeURIComponent(post.attachmentResourceKey) : '');
+        documentLink.target = '_blank';
+        documentLink.rel = 'noopener noreferrer';
+        documentLink.textContent = 'Consulter ou télécharger le document' + (post.attachmentName ? ' : ' + post.attachmentName : '');
+        copy.append(documentLink);
+      }
       card.append(copy);
       container.append(card);
     });
