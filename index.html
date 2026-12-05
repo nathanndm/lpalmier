@@ -27,6 +27,7 @@
   <meta name="twitter:description" content="Maternelle, primaire et secondaire à Ruashi, Lubumbashi. Découvrez Le Palmier et ses activités scolaires.">
   <meta name="twitter:image" content="https://lpalmier.com/media/campus-05.jpg">
   <title>École privée à Lubumbashi | CS Le Palmier Beni</title>
+  <script src="website-content.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -169,6 +170,12 @@
     .program:nth-child(3) .program-mark { background:#e7eff5; color:#4b6b80 }
     .program h3 { margin:0 0 10px; color:var(--green-900); font-family:Georgia,"Times New Roman",serif; font-size:24px }
     .program p { color:var(--muted); font-size:13px }
+    .news-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:20px }
+    .news-card { overflow:hidden; border:1px solid var(--line); border-radius:20px; background:#fff }
+    .news-card img,.news-card iframe { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border:0; background:#e9efea }
+    .news-card-copy { padding:22px }
+    .news-card h3 { margin:0 0 10px; color:var(--green-900); font-family:Georgia,"Times New Roman",serif; font-size:24px }
+    .news-card p { margin:0; color:var(--muted); white-space:pre-line }
     .gallery-grid { display:grid; grid-template-columns:1.25fr .75fr 1fr; grid-template-rows:260px 260px; gap:16px }
     .gallery-item { position:relative; overflow:hidden; border-radius:22px; background:#dfe7e1 }
     .gallery-item:first-child { grid-row:1/3 }
@@ -325,26 +332,28 @@
         <a href="#apropos">À propos</a>
         <a href="#formations">Niveaux</a>
         <a href="#cloture">Vie scolaire</a>
+        <a href="#actualites" id="newsLink" hidden>Actualités</a>
         <a href="#contact">Contact</a>
         <a href="inscription.html" class="nav-cta">Préinscription 2026–2027</a>
       </nav>
     </div>
   </header>
 
+  <div id="siteContentWarning" role="status" style="padding:12px 20px;text-align:center;background:#fff2cf;color:#543a00" hidden>Les dernières actualités et mises à jour sont momentanément indisponibles.</div>
   <main id="contenu">
     <section class="hero" id="accueil">
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Complexe Scolaire · Lubumbashi</span>
-          <h1>Apprendre avec exigence.<br><em>Grandir avec confiance.</em></h1>
-          <p class="hero-copy">Un établissement engagé pour l’excellence scolaire, l’encadrement humain et la formation de citoyens responsables, de la maternelle au secondaire.</p>
+          <h1><span data-site-text="heroTitle">Apprendre avec exigence.</span><br><em data-site-text="heroSubtitle">Grandir avec confiance.</em></h1>
+          <p class="hero-copy" data-site-text="heroDescription">Un établissement engagé pour l’excellence scolaire, l’encadrement humain et la formation de citoyens responsables, de la maternelle au secondaire.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="inscription.html">Préinscription 2026–2027</a>
             <a class="button button-outline" href="#formations">Découvrir l’établissement</a>
           </div>
           <div class="hero-location">
             <span aria-hidden="true">●</span>
-            <span>Avenue Anastasie, quartier Zambia, Ruashi · Lubumbashi, RDC</span>
+            <span data-site-text="heroLocation">Avenue Anastasie, quartier Zambia, Ruashi · Lubumbashi, RDC</span>
           </div>
         </div>
         <div class="hero-media">
@@ -359,9 +368,9 @@
 
     <section class="benefits" aria-label="Informations pratiques">
       <div class="container benefits-grid">
-        <article class="benefit"><strong>De la maternelle au secondaire</strong><span>Un parcours continu sur un même campus.</span></article>
-        <article class="benefit"><strong>Préinscription en ligne</strong><span>Un formulaire simple pour la rentrée 2026–2027.</span></article>
-        <article class="benefit"><strong>Une équipe disponible</strong><span>Des réponses par courriel pour toutes vos questions.</span></article>
+        <article class="benefit"><strong data-site-text="benefitLevelsTitle">De la maternelle au secondaire</strong><span data-site-text="benefitLevelsText">Un parcours continu sur un même campus.</span></article>
+        <article class="benefit"><strong data-site-text="benefitSignupTitle">Préinscription en ligne</strong><span data-site-text="benefitSignupText">Un formulaire simple pour la rentrée 2026–2027.</span></article>
+        <article class="benefit"><strong data-site-text="benefitTeamTitle">Une équipe disponible</strong><span data-site-text="benefitTeamText">Des réponses par courriel pour toutes vos questions.</span></article>
       </div>
     </section>
 
@@ -369,15 +378,15 @@
       <div class="container about">
         <div class="about-copy">
           <span class="eyebrow" style="color:var(--green-700)">Notre établissement</span>
-          <h2>Une éducation complète, structurée et tournée vers l’avenir.</h2>
-          <p>Depuis 2022, le Complexe Scolaire Le Palmier Beni accompagne les élèves dans leur croissance intellectuelle, humaine et sociale. Chaque cycle est encadré avec rigueur afin de consolider les connaissances et préparer les examens comme les projets futurs.</p>
-          <div class="about-note">Notre priorité : un environnement sûr, un encadrement attentif et des apprentissages de qualité pour chaque élève.</div>
+          <h2 data-site-text="aboutTitle">Une éducation complète, structurée et tournée vers l’avenir.</h2>
+          <p data-site-text="aboutDescription">Depuis 2022, le Complexe Scolaire Le Palmier Beni accompagne les élèves dans leur croissance intellectuelle, humaine et sociale. Chaque cycle est encadré avec rigueur afin de consolider les connaissances et préparer les examens comme les projets futurs.</p>
+          <div class="about-note" data-site-text="aboutNote">Notre priorité : un environnement sûr, un encadrement attentif et des apprentissages de qualité pour chaque élève.</div>
         </div>
         <div class="facts">
-          <article class="fact fact-featured"><strong>2022</strong><span>Année de création de l’établissement</span></article>
-          <article class="fact"><strong>100 %</strong><span>Taux de réussite déclaré aux examens d’État depuis 2022</span></article>
-          <article class="fact"><strong>3</strong><span>Maternelle, primaire et secondaire</span></article>
-          <article class="fact"><strong>Lubumbashi</strong><span>Ruashi · Quartier Zambia · Avenue Anastasie</span></article>
+          <article class="fact fact-featured"><strong data-site-text="factYear">2022</strong><span data-site-text="factYearText">Année de création de l’établissement</span></article>
+          <article class="fact"><strong data-site-text="factResults">100 %</strong><span data-site-text="factResultsText">Taux de réussite déclaré aux examens d’État depuis 2022</span></article>
+          <article class="fact"><strong data-site-text="factLevels">3</strong><span data-site-text="factLevelsText">Maternelle, primaire et secondaire</span></article>
+          <article class="fact"><strong data-site-text="factCity">Lubumbashi</strong><span data-site-text="factCityText">Ruashi · Quartier Zambia · Avenue Anastasie</span></article>
         </div>
       </div>
     </section>
@@ -386,13 +395,13 @@
       <div class="container">
         <div class="heading">
           <span class="eyebrow">Offre de formation</span>
-          <h2>Un parcours adapté à chaque étape.</h2>
-          <p>Des bases solides en maternelle jusqu’à la préparation des études supérieures au secondaire.</p>
+          <h2 data-site-text="programsTitle">Un parcours adapté à chaque étape.</h2>
+          <p data-site-text="programsDescription">Des bases solides en maternelle jusqu’à la préparation des études supérieures au secondaire.</p>
         </div>
         <div class="program-grid">
-          <article class="program"><span class="program-index">01</span><div class="program-mark">M</div><h3>Maternelle</h3><p>Éveil, langage, autonomie, socialisation et découverte progressive des apprentissages.</p></article>
-          <article class="program"><span class="program-index">02</span><div class="program-mark">P</div><h3>Primaire</h3><p>Consolidation des acquis fondamentaux, rigueur du travail et développement des méthodes d’apprentissage.</p></article>
-          <article class="program"><span class="program-index">03</span><div class="program-mark">S</div><h3>Secondaire</h3><p>Approfondissement des disciplines, préparation aux examens nationaux et ouverture vers l’avenir.</p></article>
+          <article class="program"><span class="program-index">01</span><div class="program-mark">M</div><h3>Maternelle</h3><p data-site-text="kindergarten">Éveil, langage, autonomie, socialisation et découverte progressive des apprentissages.</p></article>
+          <article class="program"><span class="program-index">02</span><div class="program-mark">P</div><h3>Primaire</h3><p data-site-text="primary">Consolidation des acquis fondamentaux, rigueur du travail et développement des méthodes d’apprentissage.</p></article>
+          <article class="program"><span class="program-index">03</span><div class="program-mark">S</div><h3>Secondaire</h3><p data-site-text="secondary">Approfondissement des disciplines, préparation aux examens nationaux et ouverture vers l’avenir.</p></article>
         </div>
       </div>
     </section>
@@ -401,8 +410,8 @@
       <div class="container">
         <div class="heading">
           <span class="eyebrow">Vie scolaire</span>
-          <h2>Une communauté qui avance ensemble.</h2>
-          <p>Découvrez les moments de vie scolaire, les activités des élèves et l’environnement du Complexe Scolaire Le Palmier Beni.</p>
+          <h2 data-site-text="galleryTitle">Une communauté qui avance ensemble.</h2>
+          <p data-site-text="galleryDescription">Découvrez les moments de vie scolaire, les activités des élèves et l’environnement du Complexe Scolaire Le Palmier Beni.</p>
         </div>
         <div class="gallery-grid">
           <figure class="gallery-item"><img src="media/campus-05.jpg" width="1029" height="768" loading="lazy" decoding="async" alt="Façade et cour du Complexe Scolaire Le Palmier Beni"><figcaption class="gallery-caption">Notre établissement</figcaption></figure>
@@ -421,8 +430,8 @@
         </video>
         <div class="closure-copy">
           <span class="eyebrow">Mémoires 2025–2026</span>
-          <h2>La cérémonie de clôture en images.</h2>
-          <p>Cette vidéo retrace les moments forts de la clôture annuelle : présence des élèves, interventions institutionnelles, fierté des familles et engagement pour une nouvelle année scolaire.</p>
+          <h2 data-site-text="ceremonyTitle">La cérémonie de clôture en images.</h2>
+          <p data-site-text="ceremonyDescription">Cette vidéo retrace les moments forts de la clôture annuelle : présence des élèves, interventions institutionnelles, fierté des familles et engagement pour une nouvelle année scolaire.</p>
           <div class="closure-meta"><span>Clôture scolaire</span><span>Année 2025–2026</span><span>CS Le Palmier Beni</span></div>
         </div>
       </div>
@@ -433,12 +442,12 @@
         <figure class="values-art"><img src="images/palmier-03.png" alt="Principaux engagements de l’établissement"></figure>
         <div class="values-copy">
           <span class="eyebrow" style="color:var(--green-700)">Notre engagement</span>
-          <h2>Former des élèves confiants, responsables et ambitieux.</h2>
-          <p>Notre projet pédagogique associe exigence scolaire, accompagnement individualisé et développement des talents.</p>
+          <h2 data-site-text="valuesTitle">Former des élèves confiants, responsables et ambitieux.</h2>
+          <p data-site-text="valuesDescription">Notre projet pédagogique associe exigence scolaire, accompagnement individualisé et développement des talents.</p>
           <div class="value-list">
-            <div class="value-item"><span class="value-check">✓</span><span><strong>Qualité des apprentissages</strong><span>Des contenus structurés et adaptés à chaque niveau.</span></span></div>
-            <div class="value-item"><span class="value-check">✓</span><span><strong>Encadrement personnalisé</strong><span>Une attention portée à la progression de chaque élève.</span></span></div>
-            <div class="value-item"><span class="value-check">✓</span><span><strong>Discipline et citoyenneté</strong><span>Un cadre propice au respect, à l’autonomie et à la responsabilité.</span></span></div>
+            <div class="value-item"><span class="value-check">✓</span><span><strong data-site-text="valueLearningTitle">Qualité des apprentissages</strong><span data-site-text="valueLearningText">Des contenus structurés et adaptés à chaque niveau.</span></span></div>
+            <div class="value-item"><span class="value-check">✓</span><span><strong data-site-text="valueSupportTitle">Encadrement personnalisé</strong><span data-site-text="valueSupportText">Une attention portée à la progression de chaque élève.</span></span></div>
+            <div class="value-item"><span class="value-check">✓</span><span><strong data-site-text="valueDisciplineTitle">Discipline et citoyenneté</strong><span data-site-text="valueDisciplineText">Un cadre propice au respect, à l’autonomie et à la responsabilité.</span></span></div>
           </div>
         </div>
       </div>
@@ -448,28 +457,35 @@
       <div class="container faq-grid">
         <div class="heading">
           <span class="eyebrow">Questions fréquentes</span>
-          <h2>Tout savoir avant l’inscription.</h2>
+          <h2 data-site-text="faqTitle">Tout savoir avant l’inscription.</h2>
         </div>
         <details>
-          <summary>Où se trouve le Complexe Scolaire Le Palmier Beni ?</summary>
-          <p>L’établissement se trouve à l’avenue Anastasie, quartier Zambia, Ruashi, à Lubumbashi, dans la province du Haut-Katanga, République démocratique du Congo.</p>
+          <summary data-site-text="faqLocationQuestion">Où se trouve le Complexe Scolaire Le Palmier Beni ?</summary>
+          <p data-site-text="faqLocation">L’établissement se trouve à l’avenue Anastasie, quartier Zambia, Ruashi, à Lubumbashi, dans la province du Haut-Katanga, République démocratique du Congo.</p>
         </details>
         <details>
-          <summary>Quels niveaux scolaires sont proposés ?</summary>
-          <p>Le Complexe Scolaire Le Palmier accueille la maternelle, le primaire et le secondaire, avec plusieurs options techniques et professionnelles.</p>
+          <summary data-site-text="faqLevelsQuestion">Quels niveaux scolaires sont proposés ?</summary>
+          <p data-site-text="faqLevels">Le Complexe Scolaire Le Palmier accueille la maternelle, le primaire et le secondaire, avec plusieurs options techniques et professionnelles.</p>
         </details>
         <details>
-          <summary>Comment demander une préinscription ?</summary>
-          <p>Utilisez le formulaire de préinscription 2026–2027 sur cette page ou écrivez à <a href="mailto:contact@lpalmier.com">contact@lpalmier.com</a>.</p>
+          <summary data-site-text="faqSignupQuestion">Comment demander une préinscription ?</summary>
+          <p><span data-site-text="faqSignupText">Utilisez le formulaire de préinscription 2026–2027 sur cette page ou écrivez à</span> <a href="mailto:contact@lpalmier.com">contact@lpalmier.com</a>.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="section section-white" id="actualites" hidden>
+      <div class="container">
+        <div class="heading"><span class="eyebrow">Vie de l’école</span><h2>Actualités et publications</h2></div>
+        <div class="news-grid" id="sitePosts"></div>
       </div>
     </section>
 
     <section class="cta-band">
       <div class="container cta-band-inner">
         <div>
-          <h2>Préparez la rentrée 2026–2027.</h2>
-          <p>Remplissez le formulaire de préinscription, nous revenons vers vous rapidement.</p>
+          <h2 data-site-text="ctaTitle">Préparez la rentrée 2026–2027.</h2>
+          <p data-site-text="ctaDescription">Remplissez le formulaire de préinscription, nous revenons vers vous rapidement.</p>
         </div>
         <a class="button button-primary" href="inscription.html">Préinscription 2026–2027</a>
       </div>
@@ -479,11 +495,11 @@
       <div class="container contact-grid">
         <div>
           <span class="eyebrow">Nous trouver</span>
-          <h2>Échangeons au sujet de la scolarité de votre enfant.</h2>
-          <p>Informations sur les niveaux, inscriptions, visites de l’établissement ou demande de rendez-vous : notre équipe vous répond.</p>
+          <h2 data-site-text="contactTitle">Échangeons au sujet de la scolarité de votre enfant.</h2>
+          <p data-site-text="contactDescription">Informations sur les niveaux, inscriptions, visites de l’établissement ou demande de rendez-vous : notre équipe vous répond.</p>
         </div>
         <div class="contact-card">
-          <div class="contact-row"><div><small>Adresse</small><address>Avenue Anastasie, quartier Zambia<br>Ruashi, Lubumbashi, Haut-Katanga, République démocratique du Congo</address></div></div>
+          <div class="contact-row"><div><small>Adresse</small><address data-site-text="contactAddress" style="white-space:pre-line">Avenue Anastasie, quartier Zambia<br>Ruashi, Lubumbashi, Haut-Katanga, République démocratique du Congo</address></div></div>
           <div class="contact-row"><div><small>Courriel</small><a href="mailto:contact@lpalmier.com">contact@lpalmier.com</a></div></div>
           <div class="share-actions" aria-label="Partager le site">
             <button class="share-button" id="shareWhatsApp" type="button">Partager sur WhatsApp</button>
