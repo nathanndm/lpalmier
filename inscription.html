@@ -42,8 +42,8 @@
     .hint { color:var(--muted); font-size:14px; margin:0 0 20px }
     form { display:grid; gap:14px }
     label { display:grid; gap:6px; font-size:14px; font-weight:600 }
-    input, select { font:500 16px Inter,sans-serif; padding:12px 14px; border:1px solid #cdd7d2; border-radius:12px; background:#fff; color:var(--ink); width:100% }
-    input:focus, select:focus { outline:3px solid rgba(220,174,70,.35); border-color:var(--gold) }
+    input, select, textarea { font:500 16px Inter,sans-serif; padding:12px 14px; border:1px solid #cdd7d2; border-radius:12px; background:#fff; color:var(--ink); width:100% }
+    input:focus, select:focus, textarea:focus { outline:3px solid rgba(220,174,70,.35); border-color:var(--gold) }
     .btn { border:0; border-radius:999px; background:var(--gold); color:var(--green-950); font:700 16px Inter,sans-serif; padding:14px 20px; cursor:pointer; margin-top:6px }
     .btn:hover { background:var(--gold-light) }
     .btn:disabled { opacity:.6; cursor:wait }
@@ -177,6 +177,7 @@
           <nav class="nav" aria-label="Espace parent">
             <button class="nav-item" type="button" data-view="mine" aria-selected="true">Mes inscriptions <em id="count-mine"></em></button>
             <button class="nav-item" type="button" data-view="new" aria-selected="false">Nouvelle inscription</button>
+            <button class="nav-item" type="button" data-view="mail" aria-selected="false">Mail <em id="count-mail"></em></button>
             <button class="nav-item" type="button" data-view="account" aria-selected="false">Mon compte</button>
           </nav>
           <button class="btn btn-ghost" id="logout" type="button">Déconnexion</button>
@@ -192,11 +193,25 @@
             <ul id="mine-list" class="enroll-list"></ul>
           </section>
 
+          <section id="view-mail" class="view hidden">
+            <h2>Mail</h2>
+            <p class="hint">Les notifications et les échanges concernant vos inscriptions apparaissent ici. Les messages sont conservés après suppression d’une inscription.</p>
+            <div id="msg-mail" class="msg" role="alert"></div>
+            <form id="form-mail">
+              <label>Inscription<select name="reference" id="mail-reference"></select></label>
+              <label>Votre message<textarea name="message" rows="4" maxlength="3000" required></textarea></label>
+              <button class="btn btn-small" type="submit">Envoyer à l’école</button>
+            </form>
+            <h3>Messages</h3>
+            <button class="btn btn-small btn-ghost" id="refresh-mail" type="button">Actualiser</button>
+            <ul id="mail-list" class="enroll-list"></ul>
+          </section>
+
           <section id="view-new" class="view hidden">
             <div id="done" class="hidden">
               <h2>Inscription reçue</h2>
               <p class="hint" id="ref"></p>
-              <p class="hint">Un e-mail de confirmation vient de vous être envoyé.</p>
+              <p class="hint" id="enroll-mail-result"></p>
               <button class="btn btn-small" id="again" type="button">Inscrire un autre enfant</button>
             </div>
             <form id="form-enroll" novalidate>
@@ -302,6 +317,8 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbyzCWyvJxdYnNZPbHqXWd93Uy9qs57pl9libqe1XGHPnUmMnxy9CjqZ9sgcd-uDakOOAA/exec';
     const SESSION_KEY = 'palmierInscriptionSession';
     const $ = (id) => document.getElementById(id);
+    let enrollments = [];
+    let messages = [];
 
     function show(id, on) { $(id).classList.toggle('hidden', !on); }
     function message(id, text, type) {
@@ -325,8 +342,13 @@
     }
 
     function setSession(data) {
+      enrollments = [];
+      messages = [];
       sessionStorage.setItem(SESSION_KEY, JSON.stringify({ token: data.token, parentName: data.parentName }));
       showEnroll();
+      if (data.mailSent === false) message('msg-enroll', data.mailLogged === false
+        ? 'Compte créé, mais la notification n’a pas pu être enregistrée dans Mail.'
+        : 'Compte créé, mais l’e-mail de confirmation n’a pas pu être envoyé.', 'error');
     }
 
     function session() { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); }
@@ -343,6 +365,7 @@
         showView('mine');
         loadProfile();
         loadEnrollments();
+        loadMail(false);
       }
     }
 
@@ -352,8 +375,9 @@
       document.querySelectorAll('.nav-item').forEach((item) => {
         item.setAttribute('aria-selected', String(item.dataset.view === name));
       });
-      $('view-title').textContent = { mine: 'Mes inscriptions', new: 'Nouvelle inscription', account: 'Mon compte' }[name];
+      $('view-title').textContent = { mine: 'Mes inscriptions', new: 'Nouvelle inscription', mail: 'Mail', account: 'Mon compte' }[name];
       message('msg-enroll', '');
+      if (name === 'mail') loadMail(true);
     }
 
     function renderAvatar(el, name, avatar) {
@@ -373,6 +397,7 @@
       if (!current) return;
       try {
         const data = await call({ action: 'profile', token: current.token });
+        if (!session() || session().token !== current.token) return;
         if (!data.ok) return message('msg-enroll', data.error, 'error');
         applyProfile(data.profile);
       } catch (err) {
@@ -466,10 +491,11 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
     async function loadEnrollments() {
-      const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
-      if (!session) return;
+      const current = session();
+      if (!current) return;
       try {
-        const data = await call({ action: 'list', token: session.token });
+        const data = await call({ action: 'list', token: current.token });
+        if (!session() || session().token !== current.token) return;
         if (!data.ok) return message('msg-enroll', data.error, 'error');
         renderEnrollments(data.enrollments);
       } catch (err) {
@@ -478,6 +504,7 @@
     }
 
     function renderEnrollments(enrollments) {
+      setEnrollmentOptions(enrollments);
       const list = $('mine-list');
       list.textContent = '';
       $('count-mine').textContent = enrollments.length ? String(enrollments.length) : '';
@@ -501,9 +528,113 @@
           li.appendChild(note);
         }
         li.appendChild(ref);
+        const unread = messages.filter((entry) => entry.reference === item.reference && !entry.parentRead).length;
+        if (unread) {
+          const notice = document.createElement('small');
+          notice.textContent = unread + ' nouveau(x) message(s) dans Mail';
+          li.appendChild(notice);
+        }
+        const remove = document.createElement('button');
+        remove.className = 'btn btn-small btn-ghost';
+        remove.type = 'button';
+        remove.textContent = 'Supprimer cette inscription';
+        remove.addEventListener('click', () => deleteEnrollment(item.reference));
+        li.appendChild(remove);
         list.appendChild(li);
       });
     }
+
+    function setEnrollmentOptions(items) {
+      enrollments = items;
+      const select = $('mail-reference');
+      const previous = select.value;
+      select.textContent = '';
+      const general = document.createElement('option');
+      general.value = '';
+      general.textContent = 'Question générale';
+      select.appendChild(general);
+      items.forEach((item) => {
+        const option = document.createElement('option');
+        option.value = item.reference;
+        option.textContent = item.studentName + ' · ' + item.classe;
+        select.appendChild(option);
+      });
+      const references = new Set(items.map((item) => item.reference));
+      messages.forEach((item) => {
+        if (!item.reference || references.has(item.reference)) return;
+        references.add(item.reference);
+        const option = document.createElement('option');
+        option.value = item.reference;
+        option.textContent = 'Inscription supprimée · ' + item.reference;
+        select.appendChild(option);
+      });
+      if (!previous || references.has(previous)) select.value = previous;
+    }
+
+    async function loadMail(markRead) {
+      const current = session();
+      if (!current) return;
+      try {
+        let data = await call({ action: 'mailList', token: current.token });
+        if (!session() || session().token !== current.token) return;
+        if (!data.ok) return message('msg-mail', data.error, 'error');
+        messages = data.messages;
+        if (markRead && messages.some((item) => !item.parentRead)) {
+          data = await call({ action: 'mailRead', token: current.token, ids: messages.filter((item) => !item.parentRead).map((item) => item.id) });
+          if (!session() || session().token !== current.token) return;
+          if (!data.ok) return message('msg-mail', data.error, 'error');
+          messages.forEach((item) => { item.parentRead = true; });
+        }
+        $('count-mail').textContent = messages.filter((item) => !item.parentRead).length || '';
+        const list = $('mail-list');
+        list.textContent = '';
+        messages.forEach((item) => {
+          const li = document.createElement('li');
+          const title = document.createElement('strong');
+          title.textContent = (item.to === 'parent' ? 'De l’école : ' : 'À l’école : ') + item.subject;
+          const detail = document.createElement('small');
+          detail.textContent = new Date(item.date).toLocaleString('fr-FR') + (item.reference ? ' · ' + item.reference : '') + (item.mailSent ? '' : ' · E-mail non envoyé');
+          const text = document.createElement('span');
+          text.style.whiteSpace = 'pre-wrap';
+          text.textContent = item.body;
+          li.append(title, detail, text);
+          list.appendChild(li);
+        });
+        renderEnrollments(enrollments);
+      } catch (err) {
+        message('msg-mail', 'Impossible de charger les messages.', 'error');
+      }
+    }
+
+    async function deleteEnrollment(reference) {
+      if (!confirm('Supprimer définitivement cette inscription en ligne ? Les messages seront conservés.')) return;
+      const current = session();
+      if (!current) return;
+      try {
+        const result = await call({ action: 'deleteEnrollment', token: current.token, reference: reference });
+        if (!session() || session().token !== current.token) return;
+        if (!result.ok) return message('msg-enroll', result.error, 'error');
+        message('msg-enroll', result.mailSent ? 'Inscription supprimée.' : result.mailLogged === false
+          ? 'Inscription supprimée, mais la notification n’a pas pu être entièrement enregistrée dans Mail.'
+          : 'Inscription supprimée, mais au moins un e-mail n’a pas pu être envoyé.', result.mailSent ? 'ok' : 'error');
+        await loadEnrollments();
+        await loadMail(false);
+      } catch (err) { message('msg-enroll', 'Suppression non confirmée. Actualisez avant de réessayer.', 'error'); }
+    }
+
+    $('form-mail').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const current = session();
+      if (!current) return;
+      submitForm(form, 'msg-mail', { action: 'mailSend', token: current.token, ...formData(form) }, (data) => {
+        if (!session() || session().token !== current.token) return;
+        form.elements.message.value = '';
+        message('msg-mail', data.mailSent ? 'Message envoyé.' : 'Message enregistré, mais l’e-mail à l’école n’a pas pu être envoyé.', data.mailSent ? 'ok' : 'error');
+        loadMail(false);
+      });
+    });
+    $('refresh-mail').addEventListener('click', () => loadMail(true));
 
     function selectTab(name) {
       const signup = name === 'signup';
@@ -551,10 +682,14 @@
       if (!session) return showEnroll();
       submitForm(form, 'msg-enroll', { action: 'enroll', token: session.token, ...formData(form) }, (data) => {
         $('ref').textContent = 'Référence : ' + data.reference;
+        $('enroll-mail-result').textContent = data.mailSent ? 'Les e-mails de confirmation ont été envoyés.' : data.mailLogged === false
+          ? 'Inscription enregistrée, mais les notifications n’ont pas pu être entièrement enregistrées dans Mail.'
+          : 'Inscription enregistrée, mais au moins un e-mail n’a pas pu être envoyé.';
         show('form-enroll', false);
         show('done', true);
         form.reset();
         loadEnrollments();
+        loadMail(false);
       });
     });
 
@@ -566,6 +701,14 @@
 
     $('logout').addEventListener('click', () => {
       sessionStorage.removeItem(SESSION_KEY);
+      enrollments = [];
+      messages = [];
+      $('mine-list').textContent = '';
+      $('mail-list').textContent = '';
+      $('mail-reference').textContent = '';
+      $('form-mail').reset();
+      $('count-mine').textContent = '';
+      $('count-mail').textContent = '';
       showEnroll();
       selectTab('login');
     });
