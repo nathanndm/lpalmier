@@ -1,5 +1,5 @@
 (function () {
-  const url = 'https://script.google.com/macros/s/AKfycbxOfwttS_W1QjTcXra52oR-Jv0byqG3Fz_xCRoyQ8WlotqdQXkRqwWWTrNNZwwlyvou/exec';
+  const url = 'https://script.google.com/macros/s/AKfycbx0xODTYGih13IZIdyBg9kqCstQGVoZGu_f6R61d1hBoHbOtik-iswvwywVCxnTi3vW/exec';
   fetch(url).then(response => {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.json();
